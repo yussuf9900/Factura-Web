@@ -10,20 +10,28 @@ const snapshot = await fetchBuildTimeReleases();
   title="Téléchargement — Factura"
   description="Téléchargez la dernière version stable de Factura pour Android (.apk) et iOS (.ipa) depuis GitHub Releases avec vérification SHA-256."
 >
-  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
-    <div class="mb-10">
-      <p class="text-xs font-extrabold tracking-wider text-[var(--primary)] uppercase">
-        Distribution officielle
-      </p>
-      <h1 class="mt-2 text-4xl font-extrabold tracking-tight text-[var(--text)]">
-        Télécharger Factura
-      </h1>
-      <p class="mt-3 text-base text-[var(--text-muted)]">
-        Récupération automatique depuis GitHub Releases, avec détection de votre appareil, taille du
-        fichier, date de publication et empreinte SHA-256.
-      </p>
-    </div>
+  <section class="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute -top-24 left-1/2 h-72 w-[520px] -translate-x-1/2 rounded-full bg-[#253BB4]/15 blur-3xl"
+      aria-hidden="true"
+    />
+    <div class="relative mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:py-20">
+      <div class="mb-10">
+        <span class="gsap-hero-item inline-block rounded-full bg-[var(--tone-jade-tint)] px-3 py-1 text-xs font-extrabold text-[var(--tone-jade-ink)] uppercase">
+          Distribution officielle
+        </span>
+        <h1 class="gsap-hero-item mt-3 text-4xl font-extrabold tracking-tight text-[var(--text)]">
+          Télécharger <span class="gradient-text-cobalt">Factura</span>
+        </h1>
+        <p class="gsap-hero-item mt-3 text-base text-[var(--text-muted)]">
+          Récupération automatique depuis GitHub Releases, avec détection de votre appareil, taille
+          du fichier, date de publication et empreinte SHA-256.
+        </p>
+      </div>
 
-    <DownloadPortal client:load initialSnapshot={snapshot} />
+      <div class="gsap-reveal">
+        <DownloadPortal client:load initialSnapshot={snapshot} />
+      </div>
+    </div>
   </section>
 </BaseLayout>

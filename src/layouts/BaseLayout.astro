@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import { SITE } from '@/config/site';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
+import { GsapStage } from '@/components/motion/GsapStage';
 
 interface Props {
   title?: string;
@@ -49,6 +50,14 @@ const softwareJsonLd = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#253BB4" />
 
+    <!-- Google Fonts : Plus Jakarta Sans + Inter + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={SITE.locale} />
@@ -79,7 +88,7 @@ const softwareJsonLd = {
       })();
     </script>
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="flex min-h-screen flex-col overflow-x-hidden">
     <a href="#main-content" class="skip-link">
       Aller au contenu principal
     </a>
@@ -88,5 +97,6 @@ const softwareJsonLd = {
       <slot />
     </main>
     <Footer />
+    <GsapStage client:load />
   </body>
 </html>

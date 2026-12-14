@@ -3,77 +3,91 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design System Factura Web — aligné sur lib/design.dart de l'application Flutter.
+ * Design System Factura Web — UI/UX Pro Max + alignement lib/design.dart
  */
 :root {
-  --bg: #f4f6fc;
+  --bg: #f3f6ff;
   --surface: #ffffff;
-  --surface-muted: #eef1fc;
-  --border: #dce2f3;
-  --border-strong: #c5cfe8;
-  --text: #151f40;
-  --text-muted: #4a5779;
-  --text-subtle: #647296;
-  --primary: #3048cc;
-  --primary-ink: #253bb4;
-  --on-primary: #ffffff;
-  --primary-container: #e0e6ff;
-  --on-primary-container: #253696;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-muted: #e9effd;
+  --border: #d8e0f5;
+  --border-glass: rgba(255, 255, 255, 0.85);
+  --border-strong: #bcc8eb;
+  --text: #0f1738;
+  --text-muted: #455276;
+  --text-subtle: #64739a;
 
-  /* 4 paires de tons FacturaTone */
+  --primary: #253bb4;
+  --primary-bright: #3b57ee;
+  --on-primary: #ffffff;
+  --primary-container: #e0e7ff;
+  --on-primary-container: #1d2f92;
+
+  /* 4 paires de tons vibrants FacturaTone */
   --tone-cobalt-ink: #253bb4;
   --tone-cobalt-accent: #a9f4d9;
-  --tone-cobalt-tint: #eefcf7;
+  --tone-cobalt-tint: #ebf9f4;
+  --tone-cobalt-glow: rgba(37, 59, 180, 0.16);
 
   --tone-jade-ink: #095346;
   --tone-jade-accent: #d7f2a0;
-  --tone-jade-tint: #f4fbe8;
+  --tone-jade-tint: #f1fae1;
+  --tone-jade-glow: rgba(9, 83, 70, 0.15);
 
   --tone-plum-ink: #663569;
   --tone-plum-accent: #ffc8a5;
-  --tone-plum-tint: #fff3eb;
+  --tone-plum-tint: #fff1e8;
+  --tone-plum-glow: rgba(102, 53, 105, 0.15);
 
   --tone-navy-ink: #1b3358;
   --tone-navy-accent: #b8e0ff;
-  --tone-navy-tint: #eff8ff;
+  --tone-navy-tint: #ebf6ff;
+  --tone-navy-glow: rgba(27, 51, 88, 0.15);
 
-  --shadow-card: 0 1px 2px rgba(21, 31, 64, 0.04), 0 8px 24px -12px rgba(37, 59, 180, 0.1);
-  --shadow-elevated: 0 16px 40px -16px rgba(21, 31, 64, 0.16);
+  --shadow-card: 0 1px 2px rgba(15, 23, 56, 0.05), 0 12px 32px -12px rgba(37, 59, 180, 0.14);
+  --shadow-elevated: 0 24px 56px -16px rgba(21, 31, 64, 0.24);
 }
 
 .dark {
-  --bg: #121625;
-  --surface: #1b2034;
-  --surface-muted: #262d45;
-  --border: #3c4562;
-  --border-strong: #4d587c;
-  --text: #f1f3ff;
-  --text-muted: #c7cde3;
-  --text-subtle: #9aa5c7;
-  --primary: #bfc7ff;
-  --primary-ink: #bfc7ff;
-  --on-primary: #172362;
-  --primary-container: #303d7a;
-  --on-primary-container: #ecedff;
+  --bg: #0c1020;
+  --surface: #151b30;
+  --surface-glass: rgba(21, 27, 48, 0.78);
+  --surface-muted: #202844;
+  --border: #2c3657;
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-strong: #414e78;
+  --text: #f3f5ff;
+  --text-muted: #c2cae5;
+  --text-subtle: #929ec4;
+
+  --primary: #8fa4ff;
+  --primary-bright: #a9b9ff;
+  --on-primary: #0f194d;
+  --primary-container: #263370;
+  --on-primary-container: #e8ecff;
 
   --tone-cobalt-ink: #a9f4d9;
   --tone-cobalt-accent: #253bb4;
-  --tone-cobalt-tint: #1d2b3b;
+  --tone-cobalt-tint: #172838;
+  --tone-cobalt-glow: rgba(169, 244, 217, 0.14);
 
   --tone-jade-ink: #d7f2a0;
   --tone-jade-accent: #095346;
-  --tone-jade-tint: #232d2f;
+  --tone-jade-tint: #1b2a29;
+  --tone-jade-glow: rgba(215, 242, 160, 0.14);
 
   --tone-plum-ink: #ffc8a5;
   --tone-plum-accent: #663569;
-  --tone-plum-tint: #2d2638;
+  --tone-plum-tint: #2a2136;
+  --tone-plum-glow: rgba(255, 200, 165, 0.14);
 
   --tone-navy-ink: #b8e0ff;
   --tone-navy-accent: #1b3358;
-  --tone-navy-tint: #202a42;
+  --tone-navy-tint: #1a2740;
+  --tone-navy-glow: rgba(184, 224, 255, 0.14);
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 28px -14px rgba(0, 0, 0, 0.45);
-  --shadow-elevated: 0 20px 48px -18px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.3), 0 16px 36px -14px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: 0 28px 64px -16px rgba(0, 0, 0, 0.75);
 }
 
 @layer base {
@@ -81,7 +95,6 @@
     background-color: var(--bg);
     color: var(--text);
     font-family:
-      'Plus Jakarta Sans',
       'Inter',
       system-ui,
       -apple-system,
@@ -91,6 +104,19 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family:
+      'Plus Jakarta Sans',
+      'Inter',
+      system-ui,
+      -apple-system,
+      sans-serif;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -119,7 +145,7 @@
   }
 }
 
-/* Grille architecturale subtile façon Linear/Stripe */
+/* Grille architecturale subtile */
 .bg-grid-pattern {
   background-image:
     linear-gradient(to right, var(--border) 1px, transparent 1px),
@@ -127,10 +153,33 @@
   background-size: 48px 48px;
 }
 
+/* Cartes Glassmorphism (UI/UX Pro Max) */
+.glass-card {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
 .surface-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
+}
+
+.gradient-text-cobalt {
+  background: linear-gradient(120deg, #253bb4 0%, #3b57ee 48%, #095346 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .gradient-text-cobalt {
+  background: linear-gradient(120deg, #bfc7ff 0%, #a9f4d9 55%, #b8e0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .skip-link {
