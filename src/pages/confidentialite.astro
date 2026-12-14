@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title="Politique de confidentialité — Factura"
+  description="Politique de confidentialité de l'application mobile Factura et du site officiel Factura Web."
+>
+  <article class="mx-auto max-w-3xl space-y-6 px-4 py-14 sm:px-6 lg:py-20">
+    <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+      Politique de confidentialité
+    </h1>
+    <p class="text-sm text-[var(--text-subtle)]">Dernière mise à jour : décembre 2026</p>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
+      <h2 class="text-lg font-extrabold text-[var(--text)]">
+        1. Application mobile Factura (100 % locale)
+      </h2>
+      <p>
+        L’application mobile <strong>Factura</strong> stocke l’ensemble de vos données (catalogue
+        d’articles, photos, factures, profil d’entreprise et sauvegardes JSON) exclusivement en
+        local sur votre appareil via SQLite et le stockage interne.
+      </p>
+      <p>
+        Aucune donnée n’est transmise à un serveur distant, aucun compte utilisateur n’est créé et
+        aucune télémétrie ni outil de suivi publicitaire n’est intégré à l’application.
+      </p>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
+      <h2 class="text-lg font-extrabold text-[var(--text)]">2. Site web officiel Factura Web</h2>
+      <p>
+        Le site <strong>Factura Web</strong> est un site statique sans cookies de suivi ni outil
+        d’analyse tiers. Il utilise uniquement le stockage local du navigateur (
+        <code>localStorage</code>) pour mémoriser votre préférence de thème (clair/sombre) et mettre
+        en cache temporairement les métadonnées publiques des releases GitHub.
+      </p>
+      <p>
+        Lors de la vérification des mises à jour ou du téléchargement d’un fichier, votre navigateur
+        communique directement avec l’API et les serveurs de GitHub (soumis à la politique de
+        confidentialité de GitHub).
+      </p>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
+      <h2 class="text-lg font-extrabold text-[var(--text)]">3. Contact</h2>
+      <p>
+        Pour toute question relative à la confidentialité :{' '}
+        <a href={`mailto:${SITE.maintainer.email}`} class="text-[var(--primary)] underline">
+          {SITE.maintainer.email}
+        </a>
+        .
+      </p>
+    </section>
+  </article>
+</BaseLayout>

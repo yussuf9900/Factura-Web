@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title="Conditions d'utilisation — Factura"
+  description="Conditions d'utilisation de l'application Factura et de sa plateforme de téléchargement."
+>
+  <article class="mx-auto max-w-3xl space-y-6 px-4 py-14 sm:px-6 lg:py-20">
+    <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+      Conditions d’utilisation
+    </h1>
+    <p class="text-sm text-[var(--text-subtle)]">Dernière mise à jour : décembre 2026</p>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
+      <h2 class="text-lg font-extrabold text-[var(--text)]">1. Objet</h2>
+      <p>
+        Les présentes conditions encadrent l’utilisation du site officiel{' '}
+        <strong>Factura Web</strong>
+        et le téléchargement de l’application mobile <strong>Factura</strong>.
+      </p>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
+      <h2 class="text-lg font-extrabold text-[var(--text)]">2. Responsabilité et sauvegardes</h2>
+      <p>
+        Factura fonctionnant entièrement hors-ligne sur votre appareil, vous êtes seul responsable
+        de la conservation de vos données et de la réalisation régulière de sauvegardes JSON via
+        l’onglet dédié de l’application.
+      </p>
+      <p>
+        De même, l’exactitude des informations légales, fiscales (RCCM, NINEA, IFU) et des montants
+        figurant sur les factures générées relève de votre responsabilité d’émetteur.
+      </p>
+    </section>
+
+    <section class="space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
+      <h2 class="text-lg font-extrabold text-[var(--text)]">3. Disponibilité</h2>
+      <p>
+        Les fichiers d’installation sont distribués via GitHub Releases, en l’état. Pour signaler un
+        dysfonctionnement, utilisez le{' '}
+        <a
+          href={SITE.github.issuesUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--primary)] underline"
+        >
+          suivi des tickets GitHub
+        </a>
+        .
+      </p>
+    </section>
+  </article>
+</BaseLayout>

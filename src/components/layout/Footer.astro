@@ -1,0 +1,97 @@
+---
+import { SITE } from '@/config/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[var(--border)] bg-[var(--surface)]">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 text-lg font-extrabold text-[var(--text)]"
+        >
+          <span
+            class="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#253BB4]"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none">
+              <path
+                d="M6 4.5C6 3.94772 6.44772 3.5 7 3.5H17C17.5523 3.5 18 3.94772 18 4.5V20.5L16 19L14 20.5L12 19L10 20.5L8 19L6 20.5V4.5Z"
+                stroke="#C8F9E7"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Factura</span>
+        </a>
+        <p class="mt-3 max-w-md text-sm text-[var(--text-muted)]">{SITE.description}</p>
+        <p class="mt-4 text-xs text-[var(--text-subtle)]">
+          100 % local • Sans compte requis • Export PDF & PNG • Sauvegarde JSON
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-bold tracking-wider text-[var(--text)] uppercase">Produit</h2>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          {SITE.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-bold tracking-wider text-[var(--text)] uppercase">
+          Projet & Légal
+        </h2>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li>
+            <a
+              href={SITE.github.appUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+            >
+              Code source (GitHub)
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.github.issuesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+            >
+              Signaler un bug
+            </a>
+          </li>
+          {SITE.legalNav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[var(--border)] pt-6 text-xs text-[var(--text-subtle)] sm:flex-row sm:items-center">
+      <p>
+        © {year} Factura — Maintenu par {SITE.maintainer.name}.
+      </p>
+      <p>Développé avec Flutter (app) et Astro (web).</p>
+    </div>
+  </div>
+</footer>

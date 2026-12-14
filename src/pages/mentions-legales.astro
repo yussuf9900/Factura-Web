@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/config/site';
+---
+
+<BaseLayout
+  title="Mentions légales — Factura"
+  description="Mentions légales du site officiel Factura Web."
+>
+  <article class="mx-auto max-w-3xl space-y-6 px-4 py-14 sm:px-6 lg:py-20">
+    <h1 class="text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
+      Mentions légales
+    </h1>
+
+    <section class="space-y-2 text-sm leading-relaxed text-[var(--text-muted)]">
+      <h2 class="text-lg font-extrabold text-[var(--text)]">Éditeur du site</h2>
+      <p>
+        Responsable de publication : <strong>{SITE.maintainer.name}</strong>
+      </p>
+      <p>
+        Contact :{' '}
+        <a href={`mailto:${SITE.maintainer.email}`} class="text-[var(--primary)] underline">
+          {SITE.maintainer.email}
+        </a>
+      </p>
+      <p>
+        Dépôts publics :{' '}
+        <a
+          href={SITE.github.appUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--primary)] underline"
+        >
+          Factura (Application Flutter)
+        </a>{' '}
+        et{' '}
+        <a
+          href={SITE.github.webUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[var(--primary)] underline"
+        >
+          Factura-Web
+        </a>
+        .
+      </p>
+    </section>
+
+    <section class="space-y-2 text-sm leading-relaxed text-[var(--text-muted)]">
+      <h2 class="text-lg font-extrabold text-[var(--text)]">Hébergement</h2>
+      <p>
+        Le site est déployé sur <strong>Vercel Inc.</strong> (infrastructure statique), avec
+        distribution des binaires assurée par <strong>GitHub Releases</strong> (GitHub, Inc.).
+      </p>
+    </section>
+  </article>
+</BaseLayout>

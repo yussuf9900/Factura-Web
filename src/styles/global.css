@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design System Factura Web — aligné sur lib/design.dart de l'application Flutter.
+ */
+:root {
+  --bg: #f4f6fc;
+  --surface: #ffffff;
+  --surface-muted: #eef1fc;
+  --border: #dce2f3;
+  --border-strong: #c5cfe8;
+  --text: #151f40;
+  --text-muted: #4a5779;
+  --text-subtle: #647296;
+  --primary: #3048cc;
+  --primary-ink: #253bb4;
+  --on-primary: #ffffff;
+  --primary-container: #e0e6ff;
+  --on-primary-container: #253696;
+
+  /* 4 paires de tons FacturaTone */
+  --tone-cobalt-ink: #253bb4;
+  --tone-cobalt-accent: #a9f4d9;
+  --tone-cobalt-tint: #eefcf7;
+
+  --tone-jade-ink: #095346;
+  --tone-jade-accent: #d7f2a0;
+  --tone-jade-tint: #f4fbe8;
+
+  --tone-plum-ink: #663569;
+  --tone-plum-accent: #ffc8a5;
+  --tone-plum-tint: #fff3eb;
+
+  --tone-navy-ink: #1b3358;
+  --tone-navy-accent: #b8e0ff;
+  --tone-navy-tint: #eff8ff;
+
+  --shadow-card: 0 1px 2px rgba(21, 31, 64, 0.04), 0 8px 24px -12px rgba(37, 59, 180, 0.1);
+  --shadow-elevated: 0 16px 40px -16px rgba(21, 31, 64, 0.16);
+}
+
+.dark {
+  --bg: #121625;
+  --surface: #1b2034;
+  --surface-muted: #262d45;
+  --border: #3c4562;
+  --border-strong: #4d587c;
+  --text: #f1f3ff;
+  --text-muted: #c7cde3;
+  --text-subtle: #9aa5c7;
+  --primary: #bfc7ff;
+  --primary-ink: #bfc7ff;
+  --on-primary: #172362;
+  --primary-container: #303d7a;
+  --on-primary-container: #ecedff;
+
+  --tone-cobalt-ink: #a9f4d9;
+  --tone-cobalt-accent: #253bb4;
+  --tone-cobalt-tint: #1d2b3b;
+
+  --tone-jade-ink: #d7f2a0;
+  --tone-jade-accent: #095346;
+  --tone-jade-tint: #232d2f;
+
+  --tone-plum-ink: #ffc8a5;
+  --tone-plum-accent: #663569;
+  --tone-plum-tint: #2d2638;
+
+  --tone-navy-ink: #b8e0ff;
+  --tone-navy-accent: #1b3358;
+  --tone-navy-tint: #202a42;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 28px -14px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 20px 48px -18px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family:
+      'Plus Jakarta Sans',
+      'Inter',
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  code,
+  pre,
+  kbd,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Grille architecturale subtile façon Linear/Stripe */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  border-radius: 0 0 0.75rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}

@@ -1,0 +1,116 @@
+---
+import { SITE } from '@/config/site';
+import { ThemeToggle } from './ThemeToggle';
+import { Download, Menu, X } from 'lucide-react';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-[var(--text)]"
+    >
+      <span
+        class="inline-flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#253BB4] shadow-sm"
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none">
+          <path
+            d="M6 4.5C6 3.94772 6.44772 3.5 7 3.5H17C17.5523 3.5 18 3.94772 18 4.5V20.5L16 19L14 20.5L12 19L10 20.5L8 19L6 20.5V4.5Z"
+            stroke="#C8F9E7"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+          <path d="M9 8.5H15" stroke="#C8F9E7" stroke-width="2" stroke-linecap="round" />
+          <path d="M9 12H15" stroke="#C8F9E7" stroke-width="2" stroke-linecap="round" />
+          <path d="M9 15.5H12.5" stroke="#C8F9E7" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span>Factura</span>
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden items-center gap-1 md:flex">
+      {SITE.nav.map((item) => {
+        const isActive = currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors',
+              isActive
+                ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
+                : 'text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <ThemeToggle client:load />
+      <a
+        href="/telechargement"
+        class="hidden h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-sm font-bold text-[var(--on-primary)] transition-opacity hover:opacity-92 sm:inline-flex"
+      >
+        <Download className="h-4 w-4" aria-hidden="true" />
+        <span>Télécharger</span>
+      </a>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Ouvrir le menu de navigation"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] md:hidden"
+      >
+        <Menu className="h-5 w-5" id="mobile-menu-icon-open" aria-hidden="true" />
+        <X className="hidden h-5 w-5" id="mobile-menu-icon-close" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-4 md:hidden"
+  >
+    <nav aria-label="Navigation mobile" class="flex flex-col gap-1">
+      {SITE.nav.map((item) => {
+        const isActive = currentPath === item.href;
+        return (
+          <a
+            href={item.href}
+            aria-current={isActive ? 'page' : undefined}
+            class:list={[
+              'rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors',
+              isActive
+                ? 'bg-[var(--primary-container)] text-[var(--on-primary-container)]'
+                : 'text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('mobile-menu-icon-open');
+  const iconClose = document.getElementById('mobile-menu-icon-close');
+
+  btn?.addEventListener('click', () => {
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!isExpanded));
+    menu?.classList.toggle('hidden', isExpanded);
+    iconOpen?.classList.toggle('hidden', !isExpanded);
+    iconClose?.classList.toggle('hidden', isExpanded);
+  });
+</script>
