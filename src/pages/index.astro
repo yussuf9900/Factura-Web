@@ -1,54 +1,16 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE } from '@/config/site';
-import { FACTURA_MODULES } from '@/data/features';
 import { FAQ_ITEMS } from '@/data/faq';
 import { fetchBuildTimeReleases, getLatestStableRelease } from '@/services/github-releases';
 import { formatDateFr } from '@/lib/format';
-import { PhoneMockup } from '@/components/marketing/PhoneMockup';
+import { RealisticPhone3D } from '@/components/marketing/RealisticPhone3D';
+import { ScrollytellingShowcase } from '@/components/marketing/ScrollytellingShowcase';
 import { FaqAccordion } from '@/components/marketing/FaqAccordion';
-import {
-  ArrowRight,
-  CheckCircle2,
-  Download,
-  FileText,
-  FolderArchive,
-  Lock,
-  Package,
-  Sparkles,
-  Store,
-  WifiOff,
-} from 'lucide-react';
+import { ArrowDown, ArrowRight, Download, FileText, Lock, Sparkles, WifiOff } from 'lucide-react';
 
 const snapshot = await fetchBuildTimeReleases();
 const latestRelease = getLatestStableRelease(snapshot.releases) ?? snapshot.releases[0] ?? null;
-
-const toneStyles = {
-  cobalt: {
-    cardBg: 'border-[#253BB4]/20 dark:border-[#A9F4D9]/20',
-    iconBg: 'bg-gradient-to-br from-[#253BB4] to-[#3B57EE] text-[#A9F4D9]',
-    pill: 'bg-[var(--tone-cobalt-tint)] text-[var(--tone-cobalt-ink)]',
-    accentBar: 'from-[#253BB4] to-[#A9F4D9]',
-  },
-  jade: {
-    cardBg: 'border-[#095346]/20 dark:border-[#D7F2A0]/20',
-    iconBg: 'bg-gradient-to-br from-[#095346] to-[#0E7A67] text-[#D7F2A0]',
-    pill: 'bg-[var(--tone-jade-tint)] text-[var(--tone-jade-ink)]',
-    accentBar: 'from-[#095346] to-[#D7F2A0]',
-  },
-  plum: {
-    cardBg: 'border-[#663569]/20 dark:border-[#FFC8A5]/20',
-    iconBg: 'bg-gradient-to-br from-[#663569] to-[#8C4A90] text-[#FFC8A5]',
-    pill: 'bg-[var(--tone-plum-tint)] text-[var(--tone-plum-ink)]',
-    accentBar: 'from-[#663569] to-[#FFC8A5]',
-  },
-  navy: {
-    cardBg: 'border-[#1B3358]/20 dark:border-[#B8E0FF]/20',
-    iconBg: 'bg-gradient-to-br from-[#1B3358] to-[#2B528C] text-[#B8E0FF]',
-    pill: 'bg-[var(--tone-navy-tint)] text-[var(--tone-navy-ink)]',
-    accentBar: 'from-[#1B3358] to-[#B8E0FF]',
-  },
-} as const;
 ---
 
 <BaseLayout>
@@ -130,8 +92,21 @@ const toneStyles = {
       </div>
 
       <div class="gsap-hero-phone lg:col-span-5">
-        <PhoneMockup client:load />
+        <RealisticPhone3D client:load interactiveTilt showTabs={false} tiltX={5} tiltY={-14} />
       </div>
+    </div>
+
+    <div class="relative pb-6 text-center">
+      <a
+        href="#scrollytelling"
+        class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-glass)] px-4 py-1.5 text-xs font-bold text-[var(--text-muted)] backdrop-blur-md transition-colors hover:text-[var(--text)]"
+      >
+        <ArrowDown
+          className="h-3.5 w-3.5 animate-bounce text-[var(--primary)]"
+          aria-hidden="true"
+        />
+        <span>Faites défiler pour explorer l’application en 3D</span>
+      </a>
     </div>
   </section>
 
@@ -236,84 +211,22 @@ const toneStyles = {
     </div>
   </section>
 
-  <!-- Bento Grid coloré des 4 modules -->
-  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+  <!-- Scrollytelling interactif avec téléphone 3D épinglé -->
+  <section id="scrollytelling" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
     <div class="gsap-reveal max-w-2xl">
       <span class="inline-block rounded-full bg-[var(--primary-container)] px-3 py-1 text-xs font-extrabold text-[var(--on-primary-container)] uppercase">
-        Architecture fonctionnelle
+        Visite guidée 3D
       </span>
       <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text)] sm:text-4xl">
-        Quatre onglets pensés pour aller à l’essentiel
+        Quatre chapitres pour maîtriser votre facturation
       </h2>
       <p class="mt-3 text-base text-[var(--text-muted)]">
-        Chaque module arbore son identité visuelle issue de l’application Flutter pour un repérage
-        instantané sur le terrain.
+        Défilez pour voir le téléphone pivoter d’un module à l’autre, ou cliquez sur un chapitre
+        pour inspecter l’écran correspondant.
       </p>
     </div>
 
-    <div class="gsap-stagger-grid mt-10 grid gap-6 md:grid-cols-2">
-      {FACTURA_MODULES.map((mod) => {
-        const style = toneStyles[mod.tone];
-        return (
-          <article
-            class:list={[
-              'gsap-stagger-item glass-card group relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-6 transition-all duration-300 hover:-translate-y-1 sm:p-8',
-              style.cardBg,
-            ]}
-          >
-            {/* Barre d'accentuation colorée en haut */}
-            <div
-              class:list={['absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r', style.accentBar]}
-              aria-hidden="true"
-            />
-
-            <div>
-              <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  <span
-                    class:list={[
-                      'inline-flex h-11 w-11 items-center justify-center rounded-2xl shadow-sm transition-transform duration-300 group-hover:scale-105',
-                      style.iconBg,
-                    ]}
-                  >
-                    {mod.id === 'catalogue' && <Package className="h-5 w-5" aria-hidden="true" />}
-                    {mod.id === 'factures' && <FileText className="h-5 w-5" aria-hidden="true" />}
-                    {mod.id === 'profil' && <Store className="h-5 w-5" aria-hidden="true" />}
-                    {mod.id === 'sauvegardes' && (
-                      <FolderArchive className="h-5 w-5" aria-hidden="true" />
-                    )}
-                  </span>
-                  <span class:list={['rounded-full px-3 py-1 text-xs font-extrabold', style.pill]}>
-                    {mod.badge}
-                  </span>
-                </div>
-              </div>
-
-              <h3 class="mt-5 text-xl font-extrabold tracking-tight text-[var(--text)]">
-                {mod.title}
-              </h3>
-              <p class="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">{mod.summary}</p>
-
-              <ul class="mt-5 space-y-2.5">
-                {mod.highlights.map((point) => (
-                  <li class="flex items-start gap-2.5 text-sm text-[var(--text-muted)]">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]"
-                      aria-hidden="true"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <p class="mt-6 rounded-2xl bg-[var(--surface-muted)]/75 px-4 py-3 text-xs font-bold text-[var(--text)]">
-              {mod.benefit}
-            </p>
-          </article>
-        );
-      })}
-    </div>
+    <ScrollytellingShowcase client:load />
   </section>
 
   <!-- Cas d'utilisation -->

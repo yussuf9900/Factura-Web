@@ -8,6 +8,11 @@ test.describe('Factura Web E2E', () => {
 
     await expect(page.locator('h1')).toContainText('sans connexion');
     await expect(page.getByRole('link', { name: 'Télécharger Factura' })).toBeVisible();
+    await expect(page.locator('#scrollytelling')).toBeVisible();
+
+    // Bascule d'écran dans le Scrollytelling 3D
+    await page.getByRole('tab', { name: 'Factures' }).click();
+    await expect(page.getByText('Facture #0014')).toBeVisible();
 
     // Bascule dark mode
     const themeBtn = page.getByRole('button', { name: /Passer en mode/i });

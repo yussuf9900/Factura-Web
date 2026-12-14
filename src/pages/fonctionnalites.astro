@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { FACTURA_MODULES } from '@/data/features';
-import { PhoneMockup } from '@/components/marketing/PhoneMockup';
+import { RealisticPhone3D } from '@/components/marketing/RealisticPhone3D';
 import { CheckCircle2, Download } from 'lucide-react';
 
 const toneAccents = {
@@ -47,7 +47,7 @@ const toneAccents = {
         </div>
 
         <div class="gsap-hero-phone lg:col-span-5">
-          <PhoneMockup client:load />
+          <RealisticPhone3D client:load interactiveTilt showTabs />
         </div>
       </div>
     </div>
